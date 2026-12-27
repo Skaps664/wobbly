@@ -3,6 +3,7 @@ import { Toy } from "@/components/Toy";
 import { Pill } from "@/components/ui";
 import type { CharacterId } from "@/lib/cast";
 import { getCharacter } from "@/lib/cast";
+import { art } from "@/lib/art";
 
 export const metadata: Metadata = { title: "Privacy for kids", description: "What Wobble remembers and who can see it, in words for kids.", alternates: { canonical: "/privacy/kids" } };
 
@@ -18,7 +19,7 @@ const facts: { id: CharacterId; title: string; text: string }[] = [
 export default function KidsPrivacy() {
   return (
     <>
-      <div className="bg-ink pt-32 pb-12 text-white md:pt-40 md:pb-16">
+      <div className="bg-ink pt-32 pb-12 text-white md:pt-40 md:pb-16" style={art("mix", "ink")}>
         <div className="wrap">
           <h1 className="display text-[clamp(3.6rem,11vw,10.5rem)]">Privacy, but for kids.</h1>
           <p className="mt-6 max-w-xl text-xl font-bold text-pretty md:text-2xl">Six things to know. You can read them with a grown-up.</p>
@@ -26,7 +27,7 @@ export default function KidsPrivacy() {
       </div>
       <ul>
         {facts.map((f, i) => (
-          <li key={f.id} className="overflow-hidden" style={{ background: getCharacter(f.id).bg }}>
+          <li key={f.id} className="overflow-hidden" style={{ backgroundColor: getCharacter(f.id).bg, ...art(f.id) }}>
             <div className={`wrap flex flex-col items-center gap-8 pt-16 md:gap-20 md:pt-24 ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"}`}>
               <div className="w-full flex-1 md:pb-24">
                 <h2 className="display text-[clamp(2.8rem,6.6vw,6.5rem)]">{f.title}</h2>
@@ -37,7 +38,7 @@ export default function KidsPrivacy() {
           </li>
         ))}
       </ul>
-      <div className="bg-paper py-16">
+      <div className="bg-paper py-16" style={art("mix", "paper")}>
         <div className="wrap"><p className="mb-5 text-2xl font-black">Grown-ups, the full version is here.</p><Pill href="/privacy">Privacy policy</Pill></div>
       </div>
     </>

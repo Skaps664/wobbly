@@ -4,6 +4,7 @@ import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import { lookAt, watchPointer } from "@/lib/gaze";
 import { onFrame, type Pose, type Rig } from "@/lib/rig";
 import { Toy, type ToyHandle } from "./Toy";
+import { art } from "@/lib/art";
 
 const INK = "#121016";
 type Who = "puddle" | "nox" | "zizi" | "sprout" | "tumble";
@@ -205,7 +206,7 @@ export function Hero({ text, action }: { text: React.ReactNode; action: React.Re
   const toggle = () => { setPaused(!paused); hold.current?.(!paused); };
 
   return (
-    <section className="relative overflow-hidden bg-cobalt text-white">
+    <section className="relative overflow-hidden bg-cobalt text-white" style={art("space", "deep")}>
       <div ref={stage} className="relative mx-auto min-h-[max(100svh,calc(31rem+68vw))] max-w-[110rem] [--f:14.9vw] sm:min-h-[max(100svh,calc(33rem+46vw))] sm:[--f:min(13.6vw,9rem)] lg:min-h-[clamp(52rem,106svh,68rem)] lg:[--f:min(12.6vw,23svh,13.5rem)] lg:[@media(max-height:760px)]:[--f:min(12.6vw,10.4rem)]">
         <div className="wrap pointer-events-none relative z-10 flex flex-col items-center pt-[calc(6rem+var(--f)*1.12)] text-center md:pt-[calc(6rem+var(--f)*0.72)] [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
           <h1 className="display text-[length:var(--f)] select-none">

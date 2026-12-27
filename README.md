@@ -34,4 +34,5 @@ Without `WAITLIST_URL`, `npm run dev` saves signups in `waitlist.local.txt`, and
 - `src/lib/questions.ts`: the "questions kids ask" pages. Add one to the list and it gets its own page
 - `src/components/Hero.tsx`: the characters living on the headline at the top of the landing page
 - `src/components/Toy.tsx`: the six characters. `src/lib/shapes.ts` holds the app's own shapes and `src/lib/rig.ts` moves them
+- `scripts/patterns.mjs`: draws the soft background patterns in `public/art`. `src/lib/art.ts` puts them on a section
 - `public/screens`: real app screens

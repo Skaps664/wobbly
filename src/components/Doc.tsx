@@ -2,6 +2,7 @@ import type { CharacterId } from "@/lib/cast";
 import { site } from "@/lib/site";
 import { Rich } from "./Rich";
 import { Toy } from "./Toy";
+import { art } from "@/lib/art";
 
 /** A string is a paragraph, a list of strings is a bullet list. */
 export type Section = { id: string; title: string; body: (string | string[])[] };
@@ -9,7 +10,7 @@ export type DocPage = { title: string; description: string; short: string[]; sec
 
 export function Poster({ title, lead, who, bg, onDark }: { title: string; lead?: string; who: CharacterId; bg: string; onDark?: boolean }) {
   return (
-    <div className="overflow-hidden" style={{ background: bg }}>
+    <div className="overflow-hidden" style={{ backgroundColor: bg, ...art(who, onDark ? "deep" : "soft") }}>
       <div className={`wrap grid items-end gap-8 pt-32 md:grid-cols-[1fr_auto] md:pt-40 ${onDark ? "text-white" : ""}`}>
         <div className="pb-4 md:pb-16">
           <h1 className="display text-[clamp(3.2rem,8.6vw,8.5rem)] [overflow-wrap:anywhere] hyphens-none">{title}</h1>

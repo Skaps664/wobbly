@@ -4,6 +4,7 @@ import { Toy } from "@/components/Toy";
 import { GetApp, Pill } from "@/components/ui";
 import { CAST } from "@/lib/cast";
 import { site } from "@/lib/site";
+import { art } from "@/lib/art";
 
 export const metadata: Metadata = { title: "About", description: "Why we’re making Wobble, and what we think AI for kids should be like.", alternates: { canonical: "/about" } };
 
@@ -19,7 +20,7 @@ export default function About() {
     <>
       <Poster title="Made for the why years" lead="Why is the sky blue? Why do worms wiggle? Why, why, why?" who="sprout" bg="#FFD21F" />
       <div className="wrap py-16 md:py-24">
-        <p className="max-w-4xl text-2xl leading-snug font-bold text-pretty md:text-4xl">Most AI is built for grown-ups at a keyboard. Kids get a grey box and a lot of text. We’re making something they can talk to: six silly characters, big answers in small words, and parents who can see it all.</p>
+        <p className="max-w-4xl text-2xl leading-snug font-bold text-pretty md:text-4xl">Most AI is built for grown-ups at a keyboard. Kids get a grey box and a lot of text. We’re making something they can talk to: six silly characters, big answers in small words, and parents who can read along.</p>
         <h2 className="display mt-20 text-[clamp(2.8rem,7vw,6.5rem)]">What we believe</h2>
         <ul className="mt-10 grid gap-4 md:grid-cols-6 md:gap-5">
           {beliefs.map((b, i) => (
@@ -34,7 +35,7 @@ export default function About() {
         <p className="mt-6 max-w-xl text-xl font-bold text-pretty md:text-2xl">Wobble is a {site.maker.name} app. See what else we make.</p>
         <Pill href={site.maker.url} className="mt-8">Visit skordlabs.com</Pill>
       </div>
-      <section className="overflow-hidden bg-cobalt text-white">
+      <section className="overflow-hidden bg-cobalt text-white" style={art("puddle", "deep")}>
         <div className="wrap pt-20 md:pt-28">
           <h2 className="display text-[clamp(3rem,8vw,7.5rem)]">Come say hi.</h2>
           <GetApp fill="yellow" className="mt-8" />

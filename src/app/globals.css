@@ -26,7 +26,7 @@ html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
 }
-body { background: var(--color-paper); color: var(--color-ink); font-weight: 500; }
+body { background: var(--color-paper) url(/art/mix-paper.svg) 0 0 / clamp(26rem, 44vw, 40rem); color: var(--color-ink); font-weight: 500; }
 a, button, summary { touch-action: manipulation; }
 :focus-visible { outline: 4px solid var(--color-ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--color-white); }
 [id] { scroll-margin-top: 7rem; }

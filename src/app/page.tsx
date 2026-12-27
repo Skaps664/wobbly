@@ -10,6 +10,7 @@ import { Toy } from "@/components/Toy";
 import { GetApp, Phone, Pill } from "@/components/ui";
 import { Waitlist } from "@/components/Waitlist";
 import { Worries } from "@/components/Worries";
+import { art } from "@/lib/art";
 import { CAST } from "@/lib/cast";
 import { topFaq } from "@/lib/faq";
 import { price, site } from "@/lib/site";
@@ -43,7 +44,7 @@ export default function Home() {
     <>
       <Hero text={<p className={lead}>They ask big questions out loud. Silly characters answer. You can read the chats.</p>} action={<GetApp fill="yellow" />} />
 
-      <section className="overflow-hidden bg-yellow">
+      <section className="overflow-hidden bg-yellow" style={art("mix")}>
         <div className="wrap grid items-end gap-12 pt-20 md:pt-32 lg:grid-cols-[1.25fr_1fr]">
           <div className="self-start lg:pb-32">
             <h2 className={big}>Let kids ask out loud.</h2>
@@ -56,7 +57,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-sky py-20 md:py-32">
+      <section className="bg-sky py-20 md:py-32" style={art("sprout")}>
         <div className="wrap">
           <h2 className={big}>Go on, ask one.</h2>
           <p className={`mt-8 max-w-xl ${lead}`}>Tap a question. We wrote these sample answers. In the app, AI answers.</p>
@@ -65,14 +66,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-ink py-20 text-white md:py-32">
+      <section className="bg-ink py-20 text-white md:py-32" style={art("mix", "ink")}>
         <div className="wrap">
           <h2 className={big}>Pick a character.</h2>
           <Cast />
         </div>
       </section>
 
-      <section id="parents" className="bg-paper py-20 md:py-32">
+      <section id="parents" className="bg-paper py-20 md:py-32" style={art("mix", "paper")}>
         <div className="wrap">
           <h2 className={big}>Your turn, grown&#8209;ups.</h2>
           <p className={`mt-8 max-w-2xl ${lead}`}>AI and kids is a big deal, and you should ask hard questions too. Here are the ones we’d ask.</p>
@@ -80,7 +81,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-green py-20 text-white md:py-32">
+      <section className="bg-green py-20 text-white md:py-32" style={art("sprout", "deep")}>
         <div className="wrap">
           <h2 className={big}>“Is Santa real?”</h2>
           <p className={`mt-8 max-w-2xl ${lead}`}>Every family answers that one differently. So for ten tricky topics, you choose what happens. Try it.</p>
@@ -88,7 +89,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="overflow-hidden bg-pink">
+      <section className="overflow-hidden bg-pink" style={art("puddle")}>
         <div className="wrap grid gap-12 py-20 md:py-32 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div>
             <h2 className={medium}>Better than “How was school?”</h2>
@@ -105,7 +106,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="overflow-hidden bg-lilac pt-20 md:pt-32">
+      <section className="overflow-hidden bg-lilac pt-20 md:pt-32" style={art("nox")}>
         <div className="wrap">
           <h2 className={big}>You say when it’s bedtime.</h2>
           <p className={`mt-8 max-w-xl ${lead}`}>Set the minutes, switch on bedtime or pause it all. Go on, these work.</p>
@@ -113,7 +114,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-paper py-20 md:py-32">
+      <section className="bg-paper py-20 md:py-32" style={art("zizi", "paper")}>
         <div className="wrap">
           <h2 className={medium}>What happens to a question</h2>
           <ol className="mt-12 grid gap-3 md:mt-16 md:grid-cols-6 md:gap-4">
@@ -129,7 +130,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="overflow-hidden bg-tomato">
+      <section className="overflow-hidden bg-tomato" style={art("tumble")}>
         <div className="wrap grid items-end gap-10 pt-20 md:grid-cols-[1.7fr_1fr] md:pt-32">
           <div className="pb-4 md:pb-32">
             <h2 className={big}>We’ll never</h2>
@@ -142,7 +143,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="price" className="bg-yellow py-20 md:py-32">
+      <section id="price" className="bg-yellow py-20 md:py-32" style={art("bloo")}>
         <div className="wrap">
           <h2 className={big}>Try it free for a week.</h2>
           <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 md:gap-5">
@@ -164,7 +165,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-paper py-20 md:py-32">
+      <section className="bg-paper py-20 md:py-32" style={art("puddle", "paper")}>
         <div className="wrap max-w-5xl">
           <h2 className={big}>Good to know.</h2>
           <div className="mt-12"><Faq items={topFaq} /></div>
@@ -172,7 +173,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="overflow-hidden bg-cobalt text-white">
+      <section className="overflow-hidden bg-cobalt text-white" style={art("tumble", "deep")}>
         <div className="wrap pt-20 md:pt-32">
           <h2 className={big}>What will they ask first?</h2>
           {site.appStoreUrl ? <GetApp fill="yellow" className="mt-10" /> : <><p className={`mt-8 max-w-xl ${lead}`}>Wobble is coming to iPhone. Leave your email and we’ll tell you when it’s out.</p><Waitlist /></>}

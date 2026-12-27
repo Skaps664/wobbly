@@ -3,13 +3,14 @@ import { Toy } from "@/components/Toy";
 import { Phone, Pill } from "@/components/ui";
 import { Waitlist } from "@/components/Waitlist";
 import { site } from "@/lib/site";
+import { art } from "@/lib/art";
 
 export const metadata: Metadata = { title: "Get the app", description: "Get Wobble for iPhone.", alternates: { canonical: "/get-the-app" } };
 
 export default function GetTheApp() {
   const live = site.appStoreUrl;
   return (
-    <section className="overflow-hidden bg-cobalt text-white">
+    <section className="overflow-hidden bg-cobalt text-white" style={art("bloo", "deep")}>
       <div className="wrap grid gap-12 pt-32 md:min-h-svh md:grid-cols-[1.4fr_1fr] md:pt-40">
         <div className="md:pb-24">
           <h1 className="display text-[clamp(3.6rem,10vw,9.5rem)]">{live ? "Get Wobble." : "Almost ready."}</h1>

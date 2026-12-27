@@ -107,7 +107,7 @@ export const docs = {
     ],
   },
   accessibility: {
-    title: "Accessibility", description: "How we make Wobble and this website work for more people.", who: "bloo", bg: "#2743FF", onDark: true,
+    title: "Accessibility", description: "How we make Wobble and this website work for more people.", who: "zizi", bg: "#2743FF", onDark: true,
     short: ["Kids can talk or type.", "Words can show while characters speak.", "Something not working for you? Tell us."],
     sections: [
       { id: "app", title: "In the app", body: [["Talk or use the keyboard", "Show words, so kids can read along", "Slow, normal and fast talking speeds", "Silly sounds can be switched off", "Big buttons with clear labels", "Less movement when your phone asks for it"]] },
