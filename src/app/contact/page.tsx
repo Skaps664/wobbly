@@ -15,7 +15,7 @@ const reasons = [
 export default function Contact() {
   return (
     <>
-      <Poster title="Talk to us" lead="Real people read these. No characters." friend="puddle" bg="#8AD8FF" />
+      <Poster title="Talk to us" lead="Real people read these. No characters." who="puddle" bg="#8AD8FF" />
       <div className="wrap py-16 md:py-24">
         <ul className="grid gap-4 md:grid-cols-6 md:gap-5">
           {reasons.map((r) => (

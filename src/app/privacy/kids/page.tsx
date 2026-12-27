@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Character } from "@/components/Character";
+import { Toy } from "@/components/Toy";
 import { Pill } from "@/components/ui";
 import type { CharacterId } from "@/lib/cast";
 import { getCharacter } from "@/lib/cast";
@@ -7,8 +7,8 @@ import { getCharacter } from "@/lib/cast";
 export const metadata: Metadata = { title: "Privacy for kids", description: "What Wobble remembers and who can see it, in words for kids.", alternates: { canonical: "/privacy/kids" } };
 
 const facts: { id: CharacterId; title: string; text: string }[] = [
-  { id: "bloo", title: "I’m a computer.", text: "I’m not a person and I’m not alive. I’m a computer friend who likes your questions." },
-  { id: "puddle", title: "I write down our chats.", text: "I turn your voice into words and save the words. I don’t keep the sound of your voice." },
+  { id: "bloo", title: "I’m a computer.", text: "I’m not a person and I’m not alive. I’m a character on a computer." },
+  { id: "puddle", title: "I write down our chats.", text: "Your phone turns your voice into words. I save the words for 90 days, but never the sound of your voice." },
   { id: "sprout", title: "Your grown-up can read them.", text: "They have a secret number that opens our chats. That helps them keep you safe." },
   { id: "nox", title: "Some things stay with you.", text: "Don’t tell me your whole name, where you live, your school or your passwords." },
   { id: "zizi", title: "I get things wrong.", text: "Sometimes I mix things up! If something sounds funny, ask a grown-up." },
@@ -32,7 +32,7 @@ export default function KidsPrivacy() {
                 <h2 className="display text-[clamp(2.8rem,6.6vw,6.5rem)]">{f.title}</h2>
                 <p className="mt-6 max-w-lg text-2xl leading-snug font-bold text-pretty md:text-3xl">{f.text}</p>
               </div>
-              <Character id={f.id} open={i % 2 ? 0.2 : 0.7} className="rise -mb-6 w-60 shrink-0 self-end md:w-96" />
+              <Toy id={f.id} className="rise w-56 shrink-0 self-end md:w-88" />
             </div>
           </li>
         ))}

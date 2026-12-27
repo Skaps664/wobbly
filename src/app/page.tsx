@@ -1,113 +1,166 @@
 import type { Metadata } from "next";
-import { Character } from "@/components/Character";
+import { ProhibitIcon } from "@phosphor-icons/react/dist/ssr";
+import { Cast } from "@/components/Cast";
 import { Faq } from "@/components/Faq";
-import { DailyLimit, Topics } from "@/components/ParentControls";
+import { Hero } from "@/components/Hero";
+import { TimeControls, Tricky } from "@/components/ParentControls";
+import { Rich } from "@/components/Rich";
 import { Talk } from "@/components/Talk";
+import { Toy } from "@/components/Toy";
 import { GetApp, Phone, Pill } from "@/components/ui";
+import { Waitlist } from "@/components/Waitlist";
+import { Worries } from "@/components/Worries";
 import { CAST } from "@/lib/cast";
 import { topFaq } from "@/lib/faq";
+import { price, site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const big = "display text-[clamp(min(3.4rem,14.5vw),10.4vw,10rem)]";
+const big = "display text-[clamp(min(3.4rem,13vw),10.4vw,10rem)]";
+const medium = "display text-[clamp(min(3rem,12vw),7.6vw,7.5rem)]";
+const lead = "text-xl font-bold text-pretty md:text-2xl";
+
+const CHAT: [who: "kid" | "bloo", text: string][] = [
+  ["kid", "Why does the moon follow our car?"],
+  ["bloo", "It only looks that way. The moon is so far off that when your car moves, the moon hardly seems to move at all."],
+  ["kid", "Can we drive there?"],
+  ["bloo", "If there was a road, it would take about five months without stopping. You’d need a lot of snacks. Who would you bring?"],
+  ["kid", "My grandpa"],
+];
+
+const JOURNEY = [
+  { title: "Your kid talks", text: "The phone turns the sound into words. The sound never leaves the phone." },
+  { title: "We check the question", text: "It’s checked against our safety rules and the topics you chose." },
+  { title: "AI writes an answer", text: "It gets the words, your kid’s age and what they like. It doesn’t get your email or their saved name." },
+  { title: "We check the answer", text: "Nothing is said out loud until it passes. If it doesn’t, the character says a safe line we wrote." },
+  { title: "You can read it", text: "It’s saved as text behind your PIN. After 90 days it deletes itself." },
+];
+
+const NEVER = ["Show ads", "Sell your kid’s data", "Give prizes for staying longer", "Ask your kid to come back", "Ask them to keep a secret", "Pretend to be human"];
 
 export default function Home() {
   return (
     <>
-      <section className="relative overflow-hidden bg-cobalt text-white">
-        <div className="wrap relative flex min-h-[min(100svh,64rem)] flex-col pt-28 md:pt-32">
-          <h1 className="display text-[clamp(4rem,19.5vw,7.5rem)] sm:text-[clamp(5rem,13.4vw,12.4rem)]">
-            <span className="block sm:inline">Kids</span> <span className="block sm:inline">learn</span> <span className="block whitespace-nowrap">with AI.</span>
-          </h1>
-          <div className="relative z-10 mt-7 max-w-md md:mt-9">
-            <p className="text-xl font-bold text-pretty md:text-2xl">They ask big questions out loud. Silly friends talk back.</p>
-            <GetApp fill="yellow" className="mt-7" />
-          </div>
-          <div aria-hidden className="mt-auto flex h-72 items-end justify-end sm:absolute sm:right-8 sm:bottom-0 sm:mt-0 sm:h-auto">
-            <Character id="sprout" look={[0.6, -0.4]} open={0.5} className="arrive absolute -left-6 -mb-6 w-40 sm:static sm:-mr-10 sm:w-[17vw] sm:max-w-72" />
-            <Character id="tumble" look={[-0.5, -0.4]} open={0.9} className="arrive -mr-4 -mb-6 w-64 [animation-delay:80ms] sm:w-[41vw] sm:max-w-[42rem]" />
-          </div>
-        </div>
-      </section>
+      <Hero text={<p className={lead}>They ask big questions out loud. Silly characters answer. You can read the chats.</p>} action={<GetApp fill="yellow" />} />
 
       <section className="overflow-hidden bg-yellow">
-        <div className="wrap grid items-end gap-12 pt-20 md:grid-cols-[1.5fr_1fr] md:pt-32">
-          <div className="self-start md:pb-32">
+        <div className="wrap grid items-end gap-12 pt-20 md:pt-32 lg:grid-cols-[1.25fr_1fr]">
+          <div className="self-start lg:pb-32">
             <h2 className={big}>Let kids ask out loud.</h2>
-            <p className="mt-8 max-w-md text-xl font-bold text-pretty md:text-2xl">They tap the microphone and talk. No typing and no reading needed.</p>
+            <p className={`mt-8 max-w-md ${lead}`}>They tap the microphone and talk. No typing and no reading needed. They pick what they love, and the questions follow.</p>
           </div>
-          <Phone screen="listen" alt="Puddle, a pink character with big eyes, listening on the talk screen. The words say: I’m all ears." className="rise mx-auto -mb-[38%] w-full max-w-sm" />
+          <div className="mx-auto flex w-full max-w-xl items-start gap-4 md:gap-6">
+            <Phone screen="home" alt="The main screen. Bloo, a blue character with one big eye, says: Hi Mia, I’m Bloo. There are questions to tap and a Talk to Bloo button." className="rise -mb-[22%] w-1/2" />
+            <Phone screen="loves" alt="What do you love? Kids pick from animals, dinosaurs, space, unicorns, football, silly jokes and more." className="rise mt-[18%] -mb-[40%] w-1/2" />
+          </div>
         </div>
       </section>
 
       <section className="bg-sky py-20 md:py-32">
         <div className="wrap">
-          <h2 className={big}>Friends that talk back.</h2>
-          <p className="mt-8 max-w-xl text-xl font-bold text-pretty md:text-2xl">Tap a question to try it. We wrote these sample answers. In the app, AI answers.</p>
+          <h2 className={big}>Go on, ask one.</h2>
+          <p className={`mt-8 max-w-xl ${lead}`}>Tap a question. We wrote these sample answers. In the app, AI answers.</p>
           <Talk />
+          <Pill href="/questions" className="mt-10">More kid questions</Pill>
         </div>
       </section>
 
       <section className="bg-ink py-20 text-white md:py-32">
         <div className="wrap">
-          <h2 className={big}>Pick a pal.</h2>
-          <ul className="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:grid-cols-3 md:gap-5">
-            {CAST.map((c) => (
-              <li key={c.id} className="hop-host relative flex flex-col overflow-hidden rounded-[2rem] text-ink md:rounded-[2.5rem]" style={{ background: c.bg }}>
-                <div className="p-4 md:p-7">
-                  <h3 translate="no" className="display text-[clamp(min(1.9rem,7.8vw),4.6vw,4.4rem)]">{c.name}</h3>
-                  <p className="mt-2 font-bold md:text-xl">{c.tagline}</p>
-                  <p className="mt-1 hidden text-pretty md:block">{c.about}</p>
-                </div>
-                <div className="hop mt-auto"><Character id={c.id} open={0.35} className="mx-auto -mb-2 w-[80%] md:w-[84%]" /></div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="overflow-hidden bg-pink">
-        <div className="wrap grid gap-12 pb-20 md:grid-cols-[1fr_1.5fr] md:gap-16 md:pb-32">
-          <Phone screen="love" alt="Sprout asks: what do you love? Space, drawing and robots are picked from a list of topics." className="mx-auto -mt-[45%] w-full max-w-sm" />
-          <div className="self-end">
-            <h2 className={big}>Topics they love.</h2>
-            <p className="mt-8 max-w-md text-xl font-bold text-pretty md:text-2xl">Dinosaurs, robots, magic or football. Kids choose, and their friends bring it up.</p>
-          </div>
+          <h2 className={big}>Pick a character.</h2>
+          <Cast />
         </div>
       </section>
 
       <section id="parents" className="bg-paper py-20 md:py-32">
         <div className="wrap">
-          <h2 className={big}>You stay in charge.</h2>
-          <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 md:gap-5">
-            <div className="flex flex-col overflow-hidden rounded-[2.5rem] bg-green px-6 pt-8 text-white md:row-span-2 md:px-12 md:pt-12">
-              <h3 className="display text-[clamp(2.6rem,5vw,5rem)]">You see every chat.</h3>
-              <p className="mt-5 max-w-sm text-xl font-bold text-pretty">Chats are saved as text, behind a PIN only you know.</p>
-              <Phone screen="parent" alt="The grown-ups’ area with Mia’s chats, today’s minutes and a chat marked worth a look." className="mx-auto mt-12 -mb-24 w-full max-w-md" />
-            </div>
-            <div className="flex flex-col overflow-hidden rounded-[2.5rem] bg-lilac px-6 pt-8 pb-6 md:p-10">
-              <h3 className="display mb-8 text-[clamp(2.6rem,5vw,5rem)]">Set a daily limit.</h3>
-              <DailyLimit />
-            </div>
-            <div className="rounded-[2.5rem] bg-mint px-6 py-8 md:p-10">
-              <h3 className="display text-[clamp(2.6rem,5vw,5rem)]">Pick what to avoid.</h3>
-              <p className="mt-5 max-w-sm text-xl font-bold text-pretty">Friends change the subject when these come up.</p>
-              <Topics />
-            </div>
-          </div>
+          <h2 className={big}>Your turn, grown&#8209;ups.</h2>
+          <p className={`mt-8 max-w-2xl ${lead}`}>AI and kids is a big deal, and you should ask hard questions too. Here are the ones we’d ask.</p>
+          <Worries />
         </div>
       </section>
 
-      <section className="overflow-hidden bg-lilac">
-        <div className="wrap grid items-end gap-10 pt-20 md:grid-cols-[1.6fr_1fr] md:pt-32">
+      <section className="bg-green py-20 text-white md:py-32">
+        <div className="wrap">
+          <h2 className={big}>“Is Santa real?”</h2>
+          <p className={`mt-8 max-w-2xl ${lead}`}>Every family answers that one differently. So for ten tricky topics, you choose what happens. Try it.</p>
+          <Tricky />
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-pink">
+        <div className="wrap grid gap-12 py-20 md:py-32 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <div>
+            <h2 className={medium}>Better than “How was school?”</h2>
+            <p className={`mt-8 max-w-lg ${lead}`}>Chats are saved for you as text. Read what they wondered about today, and you’ve got something to talk about at dinner.</p>
+            <Phone screen="parent" alt="The grown-ups’ area. Mia used 10 of 30 minutes today, one chat is worth a look, and there are links to chats, time and topics to avoid." className="mx-auto mt-12 -mb-[78%] hidden w-full max-w-sm lg:-mb-[95%] lg:block" />
+          </div>
+          <figure className="self-start rounded-[2.5rem] bg-paper p-5 md:p-9">
+            <figcaption className="flex items-center gap-4 pb-6"><span className="grid size-16 shrink-0 place-items-end overflow-hidden rounded-2xl bg-yellow"><Toy id="bloo" shadow={false} className="mx-auto -mb-1 w-14" /></span><span><span className="block text-xl font-black">Mia and Bloo</span><span className="block text-base">Today, 4:12 pm, 6 minutes</span></span></figcaption>
+            <ol className="flex flex-col gap-3">
+              {CHAT.map(([who, text]) => <li key={text} className={`max-w-[86%] rounded-[1.75rem] px-6 py-4 text-pretty ${who === "kid" ? "self-end rounded-br-md bg-white font-bold" : "self-start rounded-bl-md bg-cobalt text-white"}`}><span className="sr-only">{who === "kid" ? "Mia: " : "Bloo: "}</span>{text}</li>)}
+            </ol>
+            <p className="mt-6 rounded-[1.75rem] bg-yellow px-6 py-5 font-bold text-pretty">At dinner: “If we drove to the moon, what snacks would we take?”</p>
+          </figure>
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-lilac pt-20 md:pt-32">
+        <div className="wrap">
+          <h2 className={big}>You say when it’s bedtime.</h2>
+          <p className={`mt-8 max-w-xl ${lead}`}>Set the minutes, switch on bedtime or pause it all. Go on, these work.</p>
+          <div className="mt-12"><TimeControls /></div>
+        </div>
+      </section>
+
+      <section className="bg-paper py-20 md:py-32">
+        <div className="wrap">
+          <h2 className={medium}>What happens to a question</h2>
+          <ol className="mt-12 grid gap-3 md:mt-16 md:grid-cols-6 md:gap-4">
+            {JOURNEY.map((s, i) => (
+              <li key={s.title} className={`flex flex-col rounded-[2rem] p-7 md:min-h-72 md:p-8 ${["bg-yellow md:col-span-2", "bg-mint md:col-span-2", "bg-sky md:col-span-2", "bg-mint md:col-span-3", "bg-pink md:col-span-3"][i]}`}>
+                <span aria-hidden className="display text-6xl md:text-7xl">{i + 1}</span>
+                <h3 className="mt-5 text-2xl font-black md:mt-auto md:pt-6">{s.title}</h3>
+                <p className="mt-2 max-w-md text-pretty">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-8 max-w-3xl font-bold text-pretty"><Rich text="This is how Wobble will work when it launches. We’re still building it, and no check catches everything. Read [how we keep kids safe](/safety) for what AI gets wrong." /></p>
+        </div>
+      </section>
+
+      <section className="overflow-hidden bg-tomato">
+        <div className="wrap grid items-end gap-10 pt-20 md:grid-cols-[1.7fr_1fr] md:pt-32">
           <div className="pb-4 md:pb-32">
-            <h2 className={big}>Our promises.</h2>
-            <ul className="mt-10 grid gap-x-10 gap-y-6 text-2xl font-black text-balance sm:grid-cols-2 md:text-3xl">
-              {["No ads. Not one.", "We never sell your kid’s data.", "Friends never pretend to be human.", "Big feelings go to a real grown-up.", "Voice recordings aren’t kept.", "Delete everything when you like."].map((p) => <li key={p}>{p}</li>)}
+            <h2 className={big}>We’ll never</h2>
+            <ul className="mt-10 grid gap-x-10 gap-y-5 text-2xl font-black text-balance sm:grid-cols-2 md:text-3xl">
+              {NEVER.map((p) => <li key={p} className="flex gap-3"><ProhibitIcon size={34} weight="bold" aria-hidden className="mt-0.5 shrink-0" />{p}</li>)}
             </ul>
             <Pill href="/safety" className="mt-12">How we keep kids safe</Pill>
           </div>
-          <Character id="bloo" open={0.5} look={[-0.7, -0.3]} className="rise mx-auto -mb-6 w-72 md:w-full md:max-w-md" />
+          <Toy id="zizi" className="rise mx-auto w-64 md:w-full md:max-w-md" />
+        </div>
+      </section>
+
+      <section id="price" className="bg-yellow py-20 md:py-32">
+        <div className="wrap">
+          <h2 className={big}>Try it free for a week.</h2>
+          <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 md:gap-5">
+            <div className="flex flex-col rounded-[2.5rem] bg-ink p-7 text-white md:p-10">
+              <p className="self-start rounded-full bg-yellow px-4 py-1.5 font-bold text-ink">Best value</p>
+              <h3 className="mt-6"><span className="display text-[clamp(3.6rem,7vw,6.5rem)]">{price.year}</span> <span className="text-xl font-bold">a year</span></h3>
+              <p className="mt-2 text-xl font-bold">That’s about {price.yearByMonth} a month.</p>
+            </div>
+            <div className="flex flex-col rounded-[2.5rem] bg-white p-7 md:p-10">
+              <h3 className="mt-auto"><span className="display text-[clamp(3.6rem,7vw,6.5rem)]">{price.month}</span> <span className="text-xl font-bold">a month</span></h3>
+              <p className="mt-2 text-xl font-bold">Stop any time.</p>
+            </div>
+            <p className="rounded-[2.5rem] bg-paper p-7 text-xl font-bold text-pretty md:p-10 md:text-2xl">Both plans have everything: up to 4 kids, all six characters, saved chats and every control.</p>
+            <ol className="flex flex-col justify-center gap-3 rounded-[2.5rem] bg-paper p-7 md:p-10">
+              {[["Today", "Free. Everything is open."], ["Day 5", "We email you a reminder."], ["Day 7", "Your first payment, unless you cancelled."]].map(([d, t]) => <li key={d} className="flex gap-5"><span className="w-16 shrink-0 font-black">{d}</span>{t}</li>)}
+            </ol>
+          </div>
+          <p className="mt-7 max-w-3xl text-pretty">Not ready? Your kid can still play three ready-made chats without a plan. These are our planned prices in US dollars. The App Store shows the exact price for your country before you pay. You cancel in your Apple account.</p>
         </div>
       </section>
 
@@ -119,12 +172,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="overflow-hidden bg-tomato">
+      <section className="overflow-hidden bg-cobalt text-white">
         <div className="wrap pt-20 md:pt-32">
           <h2 className={big}>What will they ask first?</h2>
-          <GetApp className="mt-10" />
-          <div aria-hidden className="mt-14 -mb-4 grid grid-cols-3 items-end gap-2 md:grid-cols-5 md:gap-6">
-            {CAST.filter((c) => c.id !== "tumble").map((c, i) => <Character key={c.id} id={c.id} open={i % 2 ? 0.7 : 0.2} className={`rise w-full ${i > 2 ? "hidden md:block" : ""}`} />)}
+          {site.appStoreUrl ? <GetApp fill="yellow" className="mt-10" /> : <><p className={`mt-8 max-w-xl ${lead}`}>Wobble is coming to iPhone. Leave your email and we’ll tell you when it’s out.</p><Waitlist /></>}
+          <div className="mt-14 -mb-2 grid grid-cols-3 items-end gap-2 md:grid-cols-5 md:gap-6">
+            {CAST.filter((c) => c.id !== "bloo").map((c, i) => <Toy key={c.id} id={c.id} className={`rise w-full ${i > 2 ? "hidden md:block" : ""}`} />)}
           </div>
         </div>
       </section>

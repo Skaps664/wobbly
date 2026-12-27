@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Character } from "@/components/Character";
+import { Toy } from "@/components/Toy";
 import { Phone, Pill } from "@/components/ui";
 import { Waitlist } from "@/components/Waitlist";
 import { site } from "@/lib/site";
@@ -17,8 +17,8 @@ export default function GetTheApp() {
           {live ? <Pill href={live} fill="yellow" className="mt-8">Open the App Store</Pill> : <Waitlist />}
         </div>
         <div className="relative mx-auto w-full max-w-sm self-end">
-          <Phone screen="talk" alt="Tumble, an orange character in a party hat, talking on the app’s talk screen." preload className="-mb-[45%] w-full" />
-          <Character id="sprout" open={0.5} look={[0.8, -0.4]} className="arrive absolute -bottom-4 -left-6 w-40 md:-left-36 md:w-56" />
+          <Phone screen="talk" alt="Bloo, a blue character with one big eye, explains why the sky is blue on the app’s talk screen." preload className="-mb-[45%] w-full" />
+          <Toy id="sprout" className="arrive absolute! -bottom-3 -left-6 w-36 md:-left-32 md:w-52" />
         </div>
       </div>
     </section>

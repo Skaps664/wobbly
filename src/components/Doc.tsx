@@ -1,13 +1,13 @@
 import type { CharacterId } from "@/lib/cast";
 import { site } from "@/lib/site";
-import { Character } from "./Character";
 import { Rich } from "./Rich";
+import { Toy } from "./Toy";
 
 /** A string is a paragraph, a list of strings is a bullet list. */
 export type Section = { id: string; title: string; body: (string | string[])[] };
-export type DocPage = { title: string; description: string; short: string[]; sections: Section[]; friend: CharacterId; bg: string; onDark?: boolean; legal?: boolean };
+export type DocPage = { title: string; description: string; short: string[]; sections: Section[]; who: CharacterId; bg: string; onDark?: boolean; legal?: boolean };
 
-export function Poster({ title, lead, friend, bg, onDark, asleep }: { title: string; lead?: string; friend: CharacterId; bg: string; onDark?: boolean; asleep?: boolean }) {
+export function Poster({ title, lead, who, bg, onDark }: { title: string; lead?: string; who: CharacterId; bg: string; onDark?: boolean }) {
   return (
     <div className="overflow-hidden" style={{ background: bg }}>
       <div className={`wrap grid items-end gap-8 pt-32 md:grid-cols-[1fr_auto] md:pt-40 ${onDark ? "text-white" : ""}`}>
@@ -15,16 +15,21 @@ export function Poster({ title, lead, friend, bg, onDark, asleep }: { title: str
           <h1 className="display text-[clamp(3.2rem,8.6vw,8.5rem)] [overflow-wrap:anywhere] hyphens-none">{title}</h1>
           {lead && <p className="mt-6 max-w-xl text-xl font-bold text-pretty md:text-2xl">{lead}</p>}
         </div>
-        <Character id={friend} open={0.4} look={[-0.8, 0.1]} asleep={asleep} className="arrive ml-auto -mb-6 w-44 md:w-80" />
+        <Toy id={who} className="arrive ml-auto w-40 md:w-72" />
       </div>
     </div>
   );
 }
 
+/** Says these pages describe an app that isn't out yet. Goes away with the App Store link. */
+export function NotYet({ className = "" }: { className?: string }) {
+  return site.appStoreUrl ? null : <p className={`rounded-[2rem] bg-yellow p-6 font-bold text-pretty ${className}`}>Wobble isn’t out yet. This is how it will work when it launches.</p>;
+}
+
 export function Doc({ doc }: { doc: DocPage }) {
   return (
     <article>
-      <Poster title={doc.title} friend={doc.friend} bg={doc.bg} onDark={doc.onDark} />
+      <Poster title={doc.title} who={doc.who} bg={doc.bg} onDark={doc.onDark} />
       <div className="wrap grid gap-10 py-16 md:py-24 lg:grid-cols-[18rem_1fr] lg:gap-20">
         <nav aria-label="On this page" className="lg:sticky lg:top-32 lg:self-start">
           <h2 className="font-black">On this page</h2>
@@ -36,6 +41,7 @@ export function Doc({ doc }: { doc: DocPage }) {
           {doc.legal && site.policiesAreDrafts && (
             <p className="mb-6 rounded-[2rem] bg-yellow p-6 font-bold">This is a draft. We’ll finish it and have it checked before Wobble launches.</p>
           )}
+          {!doc.legal && <NotYet className="mb-6" />}
           <div className="rounded-[2rem] bg-white p-6 md:p-9">
             <h2 className="display text-3xl md:text-4xl">The short version</h2>
             <ul className="mt-5 flex list-disc flex-col gap-2.5 pl-5 text-xl font-bold marker:text-cobalt">{doc.short.map((x) => <li key={x} className="text-pretty">{x}</li>)}</ul>

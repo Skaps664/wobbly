@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="overflow-hidden bg-ink pt-20 text-white">
       <div className="wrap grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
-        <p className="col-span-2 max-w-xs md:col-span-1 text-xl font-bold text-pretty">Talking friends who love big questions.</p>
+        <p className="col-span-2 max-w-xs md:col-span-1 text-xl font-bold text-pretty">Six silly characters who love big questions.</p>
         {footer.map((g) => (
           <nav key={g.title} aria-label={g.title}>
             <h2 className="mb-3 text-lg font-black text-yellow">{g.title}</h2>

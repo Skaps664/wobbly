@@ -9,7 +9,7 @@ npm run dev
 
 ## Before launch
 
-Fill in `src/lib/site.ts`: email, company, address, country, App Store link, providers and policy date.
+Fill in `src/lib/site.ts`: email, company, address, country, App Store link and policy date.
 Set `NEXT_PUBLIC_SITE_URL` to the real address when you build.
 Connect the waitlist (below).
 Have a lawyer check the policies, then set `policiesAreDrafts` to `false`.
@@ -30,6 +30,8 @@ Without `WAITLIST_URL`, `npm run dev` saves signups in `waitlist.local.txt`, and
 
 - `src/app/page.tsx`: landing page
 - `src/lib/docs.ts`: safety, privacy, terms, cookies, deletion and accessibility text
-- `src/lib/faq.ts`: questions and answers
-- `src/components/Character.tsx`: the six characters, drawn from the app's own shapes
+- `src/lib/faq.ts`: help questions and answers
+- `src/lib/questions.ts`: the "questions kids ask" pages. Add one to the list and it gets its own page
+- `src/components/Hero.tsx`: the characters living on the headline at the top of the landing page
+- `src/components/Toy.tsx`: the six characters. `src/lib/shapes.ts` holds the app's own shapes and `src/lib/rig.ts` moves them
 - `public/screens`: real app screens

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Rubik } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Look } from "@/components/Look";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -25,7 +24,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main" tabIndex={-1} className="outline-none">{children}</main>
         <Footer />
-        <Look />
       </body>
     </html>
   );

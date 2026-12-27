@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poster } from "@/components/Doc";
+import { NotYet, Poster } from "@/components/Doc";
 import { Faq } from "@/components/Faq";
 import { Pill } from "@/components/ui";
 import { help } from "@/lib/faq";
@@ -9,8 +9,9 @@ export const metadata: Metadata = { title: "Help", description: "Answers about s
 export default function Help() {
   return (
     <>
-      <Poster title="Need a hand?" lead="Quick answers for grown-ups." friend="tumble" bg="#FFA9E3" />
+      <Poster title="Need a hand?" lead="Quick answers for grown-ups." who="tumble" bg="#FFA9E3" />
       <div className="wrap max-w-5xl py-16 md:py-24">
+        <NotYet className="mb-12" />
         {help.map((g) => (
           <section key={g.title} className="mb-16">
             <h2 className="display mb-6 text-4xl md:text-6xl">{g.title}</h2>

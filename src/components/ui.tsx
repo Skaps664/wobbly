@@ -23,7 +23,7 @@ export function Phone({ screen, alt, className = "", preload }: { screen: string
   return (
     <div className={`@container relative ${className}`}>
       <div className="rounded-[16cqw] bg-ink p-[2.8cqw]">
-        <Image src={`/screens/${screen}.png`} alt={alt} width={1206} height={2622} sizes="(min-width: 768px) 420px, 80vw" preload={preload} className="h-auto w-full rounded-[13.4cqw]" />
+        <Image src={`/screens/${screen}.webp`} alt={alt} width={1206} height={2622} sizes="(min-width: 768px) 420px, 80vw" preload={preload} className="h-auto w-full rounded-[13.4cqw]" />
       </div>
       <div aria-hidden className="absolute top-[6.1cqw] left-1/2 h-[8.4cqw] w-[29cqw] -translate-x-1/2 rounded-full bg-ink" />
     </div>
